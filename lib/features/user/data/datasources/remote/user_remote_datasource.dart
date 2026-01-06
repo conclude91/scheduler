@@ -15,7 +15,6 @@ class UserRemoteDataSourceImpl implements UserRemoteDataSource {
     try {
       final response = await Supabase.instance.client.from('tbl_user').select();
       final List<dynamic> json = response as List<dynamic>;
-      debugPrint('masuk ini : json $json');
       final List<UserModel> users = json
           .map((e) => UserModel.fromJson(e))
           .toList();
