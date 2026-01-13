@@ -3,7 +3,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../provider/provider.dart';
 
-class UserScreen extends ConsumerWidget {
+class UserScreen extends HookConsumerWidget {
   const UserScreen({super.key});
 
   @override

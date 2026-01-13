@@ -12,18 +12,18 @@ UserRemoteDataSource userRemoteDataSource(Ref ref) {
 
 @riverpod
 UserRepository userRepository(Ref ref) {
-  final userRemoteDataSource = ref.watch(userRemoteDataSourceProvider);
+  final userRemoteDataSource = ref.read(userRemoteDataSourceProvider);
   return UserRepositoryImpl(userRemoteDataSource: userRemoteDataSource);
 }
 
 @riverpod
 GetListUserUseCase getListUserUseCase(Ref ref) {
-  final userRepository = ref.watch(userRepositoryProvider);
+  final userRepository = ref.read(userRepositoryProvider);
   return GetListUserUseCase(userRepository: userRepository);
 }
 
 @riverpod
-Future<List<UserModel>> getListUser(Ref ref) {
-  final getListUserUseCase = ref.watch(getListUserUseCaseProvider);
-  return getListUserUseCase.call();
+Future<List<UserModel>> getListUser(Ref ref) async {
+  final getListUserUseCase = ref.read(getListUserUseCaseProvider);
+  return await getListUserUseCase.call();
 }
